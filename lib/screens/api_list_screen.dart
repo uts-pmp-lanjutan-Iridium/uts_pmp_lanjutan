@@ -204,10 +204,29 @@ class ApiListScreen extends StatelessWidget {
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         onTap: () {
+                          // Animasi Hero + transisi halaman kustom (PageRouteBuilder):
+                          // thumbnail "terbang" ke gambar detail, halaman detail fade-in.
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => ApiDetailScreen(product: product),
+                            PageRouteBuilder(
+                              transitionDuration: const Duration(
+                                milliseconds: 400,
+                              ),
+                              reverseTransitionDuration: const Duration(
+                                milliseconds: 300,
+                              ),
+                              pageBuilder: (_, _, _) =>
+                                  ApiDetailScreen(product: product),
+                              transitionsBuilder: (_, animation, _, child) {
+                                final fade = CurvedAnimation(
+                                  parent: animation,
+                                  curve: Curves.easeOut,
+                                );
+                                return FadeTransition(
+                                  opacity: fade,
+                                  child: child,
+                                );
+                              },
                             ),
                           );
                         },
@@ -215,25 +234,28 @@ class ApiListScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(14),
                           child: Row(
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Container(
-                                  width: 56,
-                                  height: 56,
-                                  color: const Color(0xFFF3F4F6),
-                                  child: product.thumbnail.isNotEmpty
-                                      ? Image.network(
-                                          product.thumbnail,
-                                          fit: BoxFit.cover,
-                                          errorBuilder: (_, _, _) => Icon(
+                              Hero(
+                                tag: 'product-image-${product.id}',
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Container(
+                                    width: 56,
+                                    height: 56,
+                                    color: const Color(0xFFF3F4F6),
+                                    child: product.thumbnail.isNotEmpty
+                                        ? Image.network(
+                                            product.thumbnail,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, _, _) => Icon(
+                                              Icons.shopping_bag_outlined,
+                                              color: scheme.onSurfaceVariant,
+                                            ),
+                                          )
+                                        : Icon(
                                             Icons.shopping_bag_outlined,
                                             color: scheme.onSurfaceVariant,
                                           ),
-                                        )
-                                      : Icon(
-                                          Icons.shopping_bag_outlined,
-                                          color: scheme.onSurfaceVariant,
-                                        ),
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 14),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/auth_provider.dart';
 
 // Layar 1: Login / Register (satu layar, mode di-toggle)
@@ -147,19 +148,28 @@ class _LoginScreenState extends State<LoginScreen> {
           Positioned(
             top: -60,
             right: -40,
-            child: _circleDecoration(180, scheme.onPrimary.withValues(alpha: 0.08)),
+            child: _circleDecoration(
+              180,
+              scheme.onPrimary.withValues(alpha: 0.08),
+            ),
           ),
           Positioned(
             top: 120,
             left: -70,
-            child: _circleDecoration(160, scheme.onPrimary.withValues(alpha: 0.06)),
+            child: _circleDecoration(
+              160,
+              scheme.onPrimary.withValues(alpha: 0.06),
+            ),
           ),
 
           // ===== Konten =====
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 24,
+                ),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 440),
                   child: Column(
@@ -282,7 +292,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 },
                                 decoration: InputDecoration(
                                   hintText: 'Minimal 6 karakter',
-                                  prefixIcon: const Icon(Icons.lock_outline_rounded),
+                                  prefixIcon: const Icon(
+                                    Icons.lock_outline_rounded,
+                                  ),
                                   suffixIcon: IconButton(
                                     icon: Icon(passwordIcon),
                                     onPressed: _togglePassword,
@@ -372,10 +384,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
 }

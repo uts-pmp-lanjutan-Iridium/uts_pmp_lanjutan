@@ -58,7 +58,9 @@ class HomeScreen extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: error ? const Color(0xFFB91C1C) : const Color(0xFF15803D),
+        backgroundColor: error
+            ? const Color(0xFFB91C1C)
+            : const Color(0xFF15803D),
       ),
     );
   }
@@ -85,7 +87,10 @@ class HomeScreen extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
-          insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 24,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: SingleChildScrollView(
@@ -100,7 +105,9 @@ class HomeScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          isEdit ? 'Perbarui Data Barang' : 'Tambah Barang Baru',
+                          isEdit
+                              ? 'Perbarui Data Barang'
+                              : 'Tambah Barang Baru',
                           style: textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.3,
@@ -213,7 +220,8 @@ class HomeScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            onPressed: () => Navigator.pop(dialogContext, false),
+                            onPressed: () =>
+                                Navigator.pop(dialogContext, false),
                             child: const Text('Batal'),
                           ),
                         ),
@@ -515,7 +523,9 @@ class HomeScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                          color: scheme.surfaceContainerHighest.withValues(
+                            alpha: 0.5,
+                          ),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -639,7 +649,9 @@ class HomeScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                           side: BorderSide(
-                            color: scheme.outlineVariant.withValues(alpha: 0.55),
+                            color: scheme.outlineVariant.withValues(
+                              alpha: 0.55,
+                            ),
                           ),
                         ),
                         clipBehavior: Clip.antiAlias,
@@ -657,7 +669,9 @@ class HomeScreen extends StatelessWidget {
                                   height: 44,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: scheme.primary.withValues(alpha: 0.09),
+                                    color: scheme.primary.withValues(
+                                      alpha: 0.09,
+                                    ),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
@@ -674,7 +688,8 @@ class HomeScreen extends StatelessWidget {
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         item.name,
@@ -693,7 +708,8 @@ class HomeScreen extends StatelessWidget {
                                             ),
                                             decoration: BoxDecoration(
                                               color: badgeBg,
-                                              borderRadius: BorderRadius.circular(6),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
                                             ),
                                             child: Text(
                                               badgeText,
@@ -707,10 +723,11 @@ class HomeScreen extends StatelessWidget {
                                           const SizedBox(width: 10),
                                           Text(
                                             _formatRupiah(item.price),
-                                            style: textTheme.bodyMedium?.copyWith(
-                                              fontWeight: FontWeight.w700,
-                                              color: scheme.onSurface,
-                                            ),
+                                            style: textTheme.bodyMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: scheme.onSurface,
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -725,10 +742,12 @@ class HomeScreen extends StatelessWidget {
                                           const SizedBox(width: 4),
                                           Text(
                                             'Diperbarui ${_formatTimestamp(item.createdAt.toDate())}',
-                                            style: textTheme.bodySmall?.copyWith(
-                                              fontSize: 11.5,
-                                              color: scheme.onSurfaceVariant,
-                                            ),
+                                            style: textTheme.bodySmall
+                                                ?.copyWith(
+                                                  fontSize: 11.5,
+                                                  color:
+                                                      scheme.onSurfaceVariant,
+                                                ),
                                           ),
                                         ],
                                       ),
