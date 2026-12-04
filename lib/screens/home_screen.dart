@@ -693,13 +693,19 @@ class HomeScreen extends StatelessWidget {
                                     children: [
                                       Text(
                                         item.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: textTheme.titleSmall?.copyWith(
                                           fontWeight: FontWeight.w600,
                                           fontSize: 15,
                                         ),
                                       ),
                                       const SizedBox(height: 6),
-                                      Row(
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 4,
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
                                         children: [
                                           Container(
                                             padding: const EdgeInsets.symmetric(
@@ -720,7 +726,6 @@ class HomeScreen extends StatelessWidget {
                                               ),
                                             ),
                                           ),
-                                          const SizedBox(width: 10),
                                           Text(
                                             _formatRupiah(item.price),
                                             style: textTheme.bodyMedium
@@ -740,14 +745,18 @@ class HomeScreen extends StatelessWidget {
                                             color: scheme.onSurfaceVariant,
                                           ),
                                           const SizedBox(width: 4),
-                                          Text(
-                                            'Diperbarui ${_formatTimestamp(item.createdAt.toDate())}',
-                                            style: textTheme.bodySmall
-                                                ?.copyWith(
-                                                  fontSize: 11.5,
-                                                  color:
-                                                      scheme.onSurfaceVariant,
-                                                ),
+                                          Expanded(
+                                            child: Text(
+                                              'Diperbarui ${_formatTimestamp(item.createdAt.toDate())}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 11.5,
+                                                    color:
+                                                        scheme.onSurfaceVariant,
+                                                  ),
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -755,6 +764,7 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                 ),
                                 IconButton(
+                                  visualDensity: VisualDensity.compact,
                                   icon: Icon(
                                     Icons.edit_outlined,
                                     size: 20,
@@ -765,6 +775,7 @@ class HomeScreen extends StatelessWidget {
                                       _showItemForm(context, item: item),
                                 ),
                                 IconButton(
+                                  visualDensity: VisualDensity.compact,
                                   icon: const Icon(
                                     Icons.delete_outline_rounded,
                                     size: 20,

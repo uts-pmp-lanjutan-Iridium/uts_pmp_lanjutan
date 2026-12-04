@@ -1,30 +1,103 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:inventaris_warung/main.dart';
+import 'package:inventaris_warung/screens/splash_screen.dart';
+import 'package:inventaris_warung/services/platform_service.dart';
+import 'package:inventaris_warung/theme/app_theme.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  const channel = MethodChannel(PlatformService.channelName);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
   });
+
+  testWidgets(
+    'Widget Test 1: SplashScreen menampilkan status koneksi, baterai, device lalu pindah ke halaman berikutnya',
+    (WidgetTester tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'checkConnection') {
+              return {
+                'connected': true,
+                'type': 'Wi-Fi',
+                'batteryLevel': 85,
+                'deviceName': 'Xiaomi 2201117PG',
+                'androidVersion': 'Android 13',
+              };
+            }
+            return null;
+          });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: SplashScreen(
+            transitionDelay: const Duration(milliseconds: 200),
+            nextScreen: const Scaffold(body: Center(child: Text('Halaman Utama'))),
+          ),
+        ),
+      );
+
+      await tester.pump();
+      expect(find.text('Inventaris Warung'), findsOneWidget);
+      expect(find.text('Terhubung (Wi-Fi)'), findsOneWidget);
+      expect(find.text('Baterai: 85%'), findsOneWidget);
+      expect(find.text('Xiaomi 2201117PG (Android 13)'), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('Halaman Utama'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Widget Test 2: SplashScreen menampilkan tombol Coba Lagi saat offline dan lanjut saat online',
+    (WidgetTester tester) async {
+      bool isOnline = false;
+
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'checkConnection') {
+              return {
+                'connected': isOnline,
+                'type': isOnline ? 'Seluler' : 'Offline',
+                'batteryLevel': 63,
+                'deviceName': 'Xiaomi 2201117PG',
+                'androidVersion': 'Android 13',
+              };
+            }
+            return null;
+          });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: SplashScreen(
+            transitionDelay: const Duration(milliseconds: 200),
+            nextScreen: const Scaffold(body: Center(child: Text('Halaman Utama'))),
+          ),
+        ),
+      );
+
+      await tester.pump();
+      expect(find.text('Tidak ada koneksi internet'), findsOneWidget);
+      expect(find.text('Baterai: 63%'), findsOneWidget);
+      expect(find.text('Coba Lagi'), findsOneWidget);
+
+      isOnline = true;
+      await tester.tap(find.text('Coba Lagi'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Terhubung (Seluler)'), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('Halaman Utama'), findsOneWidget);
+    },
+  );
 }

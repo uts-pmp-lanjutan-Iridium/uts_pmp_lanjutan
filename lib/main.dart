@@ -8,6 +8,7 @@ import 'providers/auth_provider.dart';
 import 'providers/item_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -39,16 +40,17 @@ class MyApp extends StatelessWidget {
       title: 'Inventaris Warung',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      // Auth gate: AuthProvider memantau Stream<User?> (authStateChanges),
-      // setiap perubahan user memanggil notifyListeners() -> Consumer rebuild.
-      home: Consumer<AuthProvider>(
-        builder: (context, auth, _) {
-          if (auth.isAuthenticated) {
-            return const HomeScreen();
-          } else {
-            return const LoginScreen();
-          }
-        },
+      // SplashScreen mengecek koneksi via Platform Channel lalu meneruskan ke AuthGate
+      home: SplashScreen(
+        nextScreen: Consumer<AuthProvider>(
+          builder: (context, auth, _) {
+            if (auth.isAuthenticated) {
+              return const HomeScreen();
+            } else {
+              return const LoginScreen();
+            }
+          },
+        ),
       ),
     );
   }

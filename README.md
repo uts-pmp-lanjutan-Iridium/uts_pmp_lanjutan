@@ -1,6 +1,6 @@
 # Inventaris Warung
 
-Aplikasi manajemen stok barang warung dan referensi harga pasar berbasis Flutter, Firebase Authentication, Cloud Firestore, Provider, dan Dio REST API. Proyek ini disusun untuk memenuhi Ujian Tengah Semester (UTS) mata kuliah Pemrograman Multi Platform Lanjutan (Kelompok TA5J) di Institut Sains dan Bisnis Atma Luhur Pangkalpinang.
+Aplikasi manajemen stok barang warung dan referensi harga pasar berbasis Flutter, Firebase Authentication, Cloud Firestore, Provider, dan Dio REST API. Proyek ini disusun untuk memenuhi Ujian Tengah Semester (UTS) dan Ujian Akhir Semester (UAS) mata kuliah Pemrograman Multi Platform Lanjutan (Kelompok TA5J) di Institut Sains dan Bisnis Atma Luhur Pangkalpinang.
 
 ## Daftar Anggota Kelompok
 
@@ -8,9 +8,9 @@ Pembagian peran mengacu pada ketentuan spesifikasi tugas:
 
 | Peran | NIM | Nama | Tanggung Jawab |
 | :--- | :--- | :--- | :--- |
-| Anggota 1 | 2411500048 | Erick Oktavianto | Auth + navigasi + struktur folder |
-| Anggota 2 | 2411500057 | Framlie Derren Cristian | Firestore CRUD + Model/Service/Provider + ViewState |
-| Anggota 3 | 2411500047 | Devid Winata Herwandi | Dio REST API + loading/error/empty + Future vs Stream |
+| Anggota 1 | 2411500048 | Erick Oktavianto | Auth + navigasi + struktur folder (UTS) • Animasi Hero & Eksplisit (UAS) |
+| Anggota 2 | 2411500057 | Framlie Derren Cristian | Firestore CRUD + Model/Service/Provider + ViewState (UTS) |
+| Anggota 3 | 2411500047 | Devid Winata Herwandi | Dio REST API + loading/error/empty + Future vs Stream (UTS) • Platform Channel SplashScreen + Unit & Widget Testing (UAS) |
 
 ## Fitur Aplikasi
 
@@ -37,6 +37,18 @@ Pembagian peran mengacu pada ketentuan spesifikasi tugas:
    * Menggunakan pola `ViewState` (`loading`, `loaded`, `error`, `empty`) pada provider Firestore dan Dio.
    * Menangani pembersihan *stream subscription* melalui metode `dispose()` untuk mencegah kebocoran memori (*memory leak*).
 
+5. **Animasi (Hero & Eksplisit)**
+   * Menerapkan animasi *Hero* (transisi gambar produk antara daftar dan detail Harga Pasar) serta animasi eksplisit pada halaman Harga Pasar.
+
+6. **Platform Channel (`MethodChannel`) di Splash Screen**
+   * Berkomunikasi dua arah antara Flutter (`lib/services/platform_service.dart`) dan kode native Android Kotlin (`MainActivity.kt`) melalui channel `com.iridium.inventaris_warung/connection`.
+   * Saat aplikasi dibuka, `SplashScreen` memanggil native Android untuk mengecek **status & jenis koneksi internet** (`ConnectivityManager`), **level baterai** (`BatteryManager`), serta **info perangkat & versi Android** (`Build`).
+   * Jika terhubung, aplikasi otomatis melanjutkan ke halaman Login/Home; jika offline, ditampilkan status offline beserta tombol **Coba Lagi**.
+
+7. **Pengujian Otomatis (Unit Test & Widget Test)**
+   * **Unit Test (`test/unit_test.dart`)**: menguji `ItemModel.toMap()`, `ProductModel.fromJson()` & konversi `priceIdr`, enum `ViewState`, serta `PlatformService.checkConnection()` dengan mock `MethodChannel`.
+   * **Widget Test (`test/widget_test.dart`)**: menguji alur `SplashScreen` dalam kondisi online (pindah ke halaman utama) dan kondisi offline (tombol **Coba Lagi** hingga berhasil masuk saat online).
+
 ## Struktur Folder
 
 ```text
@@ -54,17 +66,21 @@ lib/
 │   ├── api_detail_screen.dart
 │   ├── api_list_screen.dart
 │   ├── home_screen.dart
-│   └── login_screen.dart
+│   ├── login_screen.dart
+│   └── splash_screen.dart
 ├── services/
 │   ├── api_service.dart
-│   └── firestore_service.dart
+│   ├── firestore_service.dart
+│   └── platform_service.dart
 └── theme/
     └── app_theme.dart
+
+test/
+├── unit_test.dart
+└── widget_test.dart
 ```
 
 ## Tangkapan Layar (Screenshot)
-
-> Catatan: Simpan gambar tangkapan layar aplikasi ke dalam folder `screenshots/` pada repositori, lalu sesuaikan nama file di bawah ini.
 
 | Halaman Login / Register | Halaman Home CRUD Inventaris |
 | :---: | :---: |
@@ -74,6 +90,14 @@ lib/
 | :---: | :---: |
 | ![API List Screen](screenshots/api_list.png) | ![API Detail Screen](screenshots/api_detail.png) |
 
+| Splash Screen (Online - Platform Channel) | Splash Screen (Offline - Coba Lagi) |
+| :---: | :---: |
+| ![Splash Screen Online](screenshots/splash%20screen%20online.jpg) | ![Splash Screen Offline](screenshots/splash%20screen%20offline.jpg) |
+
+| Hasil Pengujian (`flutter test -r expanded`) |
+| :---: |
+| ![Flutter Test Result](screenshots/flutter%20test.png) |
+
 ## Cara Menjalankan Aplikasi
 
 Pastikan perangkat Anda telah terpasang Flutter SDK, Git, dan Node.js (opsional untuk Firebase CLI).
@@ -81,7 +105,7 @@ Pastikan perangkat Anda telah terpasang Flutter SDK, Git, dan Node.js (opsional 
 ### 1. Kloning Repositori dan Unduh Dependensi
 
 ```bash
-git clone https://github.com/uts-pmp-lanjutan-Iridium/uts_pmp_lanjutan.git
+git clone -b UAS-PMP https://github.com/uts-pmp-lanjutan-Iridium/uts_pmp_lanjutan.git
 cd uts_pmp_lanjutan
 flutter pub get
 ```
@@ -112,11 +136,17 @@ Saat menjalankan `flutterfire configure`:
 ### 3. Jalankan Proyek
 
 ```bash
-# Menjalankan di Chrome (Web)
-flutter run -d chrome
-
-# Atau menjalankan di perangkat Android / Emulator / Windows
+# Menjalankan di perangkat Android / Emulator (wajib Android untuk Platform Channel)
 flutter run
+
+# Atau menjalankan di Chrome (Web)
+flutter run -d chrome
+```
+
+### 4. Menjalankan Pengujian (Unit & Widget Test)
+
+```bash
+flutter test -r expanded
 ```
 
 ## Tautan Video Presentasi
