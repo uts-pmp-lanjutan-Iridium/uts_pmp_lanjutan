@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="assets/icon/icon.png" alt="Logo Inventaris Warung" width="84" />
+</p>
+
 # Inventaris Warung
 
-Aplikasi manajemen stok barang warung dan referensi harga pasar berbasis Flutter, Firebase Authentication, Cloud Firestore, Provider, dan Dio REST API. Proyek ini disusun untuk memenuhi Ujian Tengah Semester (UTS) dan Ujian Akhir Semester (UAS) mata kuliah Pemrograman Multi Platform Lanjutan (Kelompok TA5J) di Institut Sains dan Bisnis Atma Luhur Pangkalpinang.
+Aplikasi manajemen stok barang warung dan referensi harga pasar berbasis Flutter, Firebase Authentication, Cloud Firestore, Provider, Dio REST API, dan Platform Channel Android. Proyek ini disusun untuk memenuhi Ujian Tengah Semester (UTS) dan Ujian Akhir Semester (UAS) mata kuliah Pemrograman Multi Platform Lanjutan (Kelompok TA5J) di Institut Sains dan Bisnis Atma Luhur Pangkalpinang.
 
 ## Daftar Anggota Kelompok
 
@@ -37,8 +41,9 @@ Pembagian peran mengacu pada ketentuan spesifikasi tugas:
    * Menggunakan pola `ViewState` (`loading`, `loaded`, `error`, `empty`) pada provider Firestore dan Dio.
    * Menangani pembersihan *stream subscription* melalui metode `dispose()` untuk mencegah kebocoran memori (*memory leak*).
 
-5. **Animasi (Hero & Eksplisit)**
-   * Menerapkan animasi *Hero* (transisi gambar produk antara daftar dan detail Harga Pasar) serta animasi eksplisit pada halaman Harga Pasar.
+5. **Animasi (Hero + PageRouteBuilder & Eksplisit)**
+   * **Hero + Transisi Halaman (`PageRouteBuilder`)**: Gambar produk pada daftar Harga Pasar (`api_list_screen.dart`) bertransisi mulus dengan `Hero` ke halaman detail (`api_detail_screen.dart`) disertai `FadeTransition`.
+   * **Animasi Eksplisit (`SlideTransition`)**: Konten detail produk muncul dengan animasi *slide-up* menggunakan `AnimationController`, `Tween<Offset>`, `SingleTickerProviderStateMixin`, `forward()`, dan `dispose()`.
 
 6. **Platform Channel (`MethodChannel`) di Splash Screen**
    * Berkomunikasi dua arah antara Flutter (`lib/services/platform_service.dart`) dan kode native Android Kotlin (`MainActivity.kt`) melalui channel `com.iridium.inventaris_warung/connection`.
@@ -57,6 +62,12 @@ Pembagian peran mengacu pada ketentuan spesifikasi tugas:
 ## Struktur Folder
 
 ```text
+android/app/src/main/kotlin/com/iridium/inventaris_warung/
+└── MainActivity.kt
+
+assets/icon/
+└── icon.png
+
 lib/
 ├── firebase_options.dart
 ├── main.dart
@@ -97,15 +108,15 @@ test/
 
 | Splash Screen (Online - Platform Channel) | Splash Screen (Offline - Coba Lagi) |
 | :---: | :---: |
-| ![Splash Screen Online](screenshots/splash%20screen%20online.jpg) | ![Splash Screen Offline](screenshots/splash%20screen%20offline.jpg) |
+| ![Splash Screen Online](screenshots/splash_screen_online.jpg) | ![Splash Screen Offline](screenshots/splash_screen_offline.jpg) |
 
 | Hasil Pengujian (`flutter test -r expanded`) |
 | :---: |
-| ![Flutter Test Result](screenshots/flutter%20test.png) |
+| ![Flutter Test Result](screenshots/flutter_test.png) |
 
 ## Cara Menjalankan Aplikasi
 
-Pastikan perangkat Anda telah terpasang Flutter SDK, Git, dan Node.js (opsional untuk Firebase CLI).
+Pastikan perangkat Anda telah terpasang Flutter SDK, Git, dan Android SDK (untuk menjalankan di perangkat/emulator Android).
 
 ### 1. Kloning Repositori dan Unduh Dependensi
 
@@ -156,14 +167,16 @@ flutter test -r expanded
 
 ### 5. Build APK Release
 
-Sebelum melakukan *build release*, buat keystore lokal (`android/app/upload-keystore.jks`) serta file `android/key.properties` (keduanya diabaikan oleh `.gitignore`), lalu jalankan:
+Sebelum melakukan *build release*, buat keystore lokal (`upload-keystore.jks`) menggunakan `keytool` serta file `android/key.properties` berisi `storePassword`, `keyPassword`, `keyAlias`, dan `storeFile` (keduanya diabaikan oleh `.gitignore`), lalu jalankan:
 
 ```bash
 flutter build apk --release
 ```
 
+*(Jika menggunakan Flutter versi terbaru dengan template AGP lama, tambahkan flag `--android-skip-build-dependency-validation`.)*
+
 File APK hasil build akan tersimpan di `build/app/outputs/flutter-apk/app-release.apk`.
 
 ## Tautan Video Presentasi
 
-* **Google Drive**: [Tautan Video Presentasi Kelompok](https://drive.google.com/) *(Ganti dengan tautan Google Drive video kelompok Anda sebelum pengumpulan)*
+* **Google Drive**: [Tautan Video Presentasi Kelompok](https://drive.google.com/) *(Ganti dengan tautan Google Drive video UAS kelompok sebelum pengumpulan)*
