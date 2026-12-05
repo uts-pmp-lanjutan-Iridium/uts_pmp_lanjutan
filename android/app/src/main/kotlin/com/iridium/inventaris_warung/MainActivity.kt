@@ -1,4 +1,4 @@
-package com.example.inventaris_warung
+package com.iridium.inventaris_warung
 
 import android.content.Context
 import android.content.ContextWrapper
